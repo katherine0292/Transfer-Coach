@@ -5,7 +5,7 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
-<style>:root{--paper:#F3ECE2;--paper2:#EBE2D5;--card:#FBF7F1;--ink:#211A16;--ink2:#5E5249;--ink3:#8C7F74;--line:rgba(33,26,22,.14);--deep:#211A16;--deep2:#2E241E;--acc:#F07F1E;--acc2:#FFB066;--blue:#5F86B6;--amber:#C28A2B;--rose:#C2453A;--leaf:#3D8B5C;
+<style>:root{--paper:#F3EEE6;--paper2:#EBE5DA;--card:#FBF8F2;--ink:#1A1612;--ink2:#5F564C;--ink3:#8F8478;--line:rgba(33,26,22,.14);--deep:#17130F;--deep2:#241E18;--acc:#E8793F;--acc2:#F2A26F;--blue:#5F86B6;--amber:#C28A2B;--rose:#C2453A;--leaf:#3D8B5C;
 --f:"Inter Tight","Noto Sans SC","PingFang SC","Microsoft YaHei",-apple-system,"Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.22,.8,.2,1);--px:48px;--w:1180px}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -23,15 +23,12 @@ lat{font-weight:inherit}html.zh lat{font-weight:var(--fw,inherit);letter-spacing
 .dk{--ink:#F6EFE8;--ink2:#C9BBAE;--ink3:#948578;--line:rgba(246,239,232,.16);color:var(--ink)}
 
 /* top bar */
-.bar{position:fixed;inset:0 0 auto;z-index:50;height:56px;display:flex;align-items:center;gap:16px;padding:0 max(var(--px),calc((100% - var(--w)) / 2 + var(--px)));background:transparent;border-bottom:1px solid transparent;transition:background .35s,border-color .35s,color .35s}
-.bar.sc{background:rgba(243,236,226,.9);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
-.bar.on-dk:not(.sc){color:#F6EFE8}
-.bar .w{font-size:15px}.bar .sp{flex:1}
-.lang{display:flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:99px}
-.bar.on-dk:not(.sc) .lang{border-color:rgba(246,239,232,.25)}
-.lang button{padding:3px 12px;border-radius:99px;font-size:13px;opacity:.7}
-.lang button[aria-pressed=true]{background:var(--ink);color:var(--paper);opacity:1}
-.bar.on-dk:not(.sc) .lang button[aria-pressed=true]{background:#F6EFE8;color:#211A16}
+.bar{position:fixed;inset:0 0 auto;z-index:70;display:flex;align-items:center;gap:16px;padding:14px max(var(--px),calc((100% - var(--w)) / 2 + var(--px)));pointer-events:none}
+.bar>*{pointer-events:auto}
+.bar .w{font-size:15px;color:#fff;mix-blend-mode:difference;white-space:nowrap}.bar .sp{flex:1}
+.lang{display:flex;background:rgba(23,19,15,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(246,239,232,.16);border-radius:99px;padding:3px}
+.lang button{padding:4px 12px;border-radius:99px;font-size:13px;color:#C9BBAE;opacity:1}
+.lang button[aria-pressed=true]{background:#F6EFE8;color:#17130F}
 
 /* route bar (chapter navigator) */
 .rb{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;width:620px;max-width:calc(100% - 24px);padding:10px 20px 12px;border-radius:20px;background:rgba(33,26,22,.92);backdrop-filter:blur(16px);color:#F6EFE8;box-shadow:0 24px 50px -16px rgba(33,26,22,.6)}
@@ -44,7 +41,7 @@ html.zh .rb-t small{letter-spacing:.06em;font-weight:400}
 .rb-fill{position:absolute;left:0;top:9px;height:3px;border-radius:3px;background:var(--acc);width:0;transition:width .5s var(--ease)}
 .rb-line button{position:absolute;top:2px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#2E241E;border:2px solid rgba(246,239,232,.4);padding:0;transition:.3s var(--ease)}
 .rb-line button.done{border-color:var(--acc);background:var(--acc)}
-.rb-line button.now{transform:scale(1.35);background:#F6EFE8;border-color:var(--acc);box-shadow:0 0 0 5px rgba(240,127,30,.3)}
+.rb-line button.now{transform:scale(1.35);background:#F6EFE8;border-color:var(--acc);box-shadow:0 0 0 5px rgba(232,121,63,.3)}
 .rb-train{position:absolute;top:3px;width:22px;height:14px;margin-left:-11px;pointer-events:none;transition:left .5s var(--ease);z-index:2}
 
 /* chapters */
@@ -65,18 +62,26 @@ html.zh .k{font-weight:400;letter-spacing:.06em}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
 /* hero */
-.hero{min-height:720px;padding:112px 0 56px;background:var(--deep);color:#F6EFE8;--ink2:#C9BBAE;--ink3:#948578;--line:rgba(246,239,232,.16);overflow:hidden}
+.hero{min-height:100svh;padding:110px 0 64px;display:grid;align-items:center;background:radial-gradient(60% 50% at 88% 0%,rgba(110,154,116,.22),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(232,121,63,.2),transparent 70%),var(--deep);color:#F6EFE8;--ink2:#C9BBAE;--ink3:#948578;--line:rgba(246,239,232,.16);overflow:hidden}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) 540px;gap:24px;align-items:center}
 .hero .eyebrow{color:var(--acc2)}
-.hero h1{margin-top:18px;font-size:92px;line-height:.98;letter-spacing:-.04em;font-weight:600;max-width:9em}
-html.zh .hero h1{font-weight:500;letter-spacing:0;line-height:1.12;font-size:80px}
+.hero h1{margin-top:18px;font-size:88px;line-height:.98;letter-spacing:-.04em;font-weight:600;max-width:9em}
+html.zh .hero h1{font-weight:500;letter-spacing:0;line-height:1.12;font-size:68px}
 .hero h1 em{font-style:normal;color:var(--acc)}
-.hero .sub{margin-top:24px;font-size:21px;line-height:1.5;color:var(--ink2);max-width:30em}
-.hmeta{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px;max-width:900px}
+.hero .sub{margin-top:24px;font-size:20px;line-height:1.5;color:var(--ink2);max-width:27em}
+.hmeta{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;margin-top:36px;max-width:560px}
+.hmeta div:last-child{grid-column:1/-1}
 .hmeta span{display:block;color:var(--ink3);margin-bottom:6px}
-.hmeta p{font-size:15.5px;line-height:1.5;color:#E9DED2}
-.ban{margin-top:48px;border-radius:28px;overflow:hidden;position:relative;background:#FAF0E6}
-.ban img{width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;transform:scale(1.04);transition:transform 1.6s var(--ease)}
-.ban.in img{transform:none}
+.hmeta p{font-size:15px;line-height:1.5;color:#E9DED2}
+.stage{position:relative;height:600px}
+.dev{width:var(--pw,220px);flex:none;aspect-ratio:400/866;border-radius:36px;padding:7px;background:linear-gradient(145deg,#3a2c24,#0d0806);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 80px -20px rgba(0,0,0,.7),0 0 110px -30px rgba(110,154,116,.3);cursor:zoom-in;position:relative;margin:0}
+.dev img{width:100%;height:100%;object-fit:cover;border-radius:30px}
+.stage .dev{position:absolute;--pw:210px}
+.stage .p1{left:0;top:16%;transform:rotate(-6deg);animation:fl 7s ease-in-out infinite}
+.stage .p2{left:50%;top:0;margin-left:-125px;--pw:250px;z-index:2;animation:fl 8s ease-in-out -2s infinite}
+.stage .p3{right:0;top:20%;transform:rotate(6deg);animation:fl 9s ease-in-out -4s infinite}
+@keyframes fl{50%{translate:0 -14px}}
+@media(prefers-reduced-motion:reduce){.stage .dev{animation:none!important}}
 
 /* ch1 */
 .qs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
@@ -249,10 +254,10 @@ html.zh .crit>div:first-child{letter-spacing:.04em;font-weight:400}
   body{padding-bottom:92px}
   .ch{padding:64px 0 60px}
   h2.h{font-size:30px}.lede{font-size:16px}.sec{margin-top:40px}
-  .hero{min-height:0;padding:84px 0 36px}
+  .hero{min-height:0;padding:84px 0 40px}.hgrid{grid-template-columns:1fr;gap:20px}
   .hero h1{font-size:52px}html.zh .hero h1{font-size:38px}.hero .sub{font-size:17px}
   .hmeta{grid-template-columns:1fr;gap:16px;margin-top:28px}
-  .ban{margin-top:32px;border-radius:20px}.ban img{aspect-ratio:4/3;object-position:50% 50%}
+  .stage{height:410px}.stage .dev{--pw:128px;border-radius:24px;padding:5px}.stage .dev img{border-radius:20px}.stage .p2{--pw:158px;margin-left:-79px}.stage .p1{top:16%}.stage .p3{top:20%}
   .qs,.rs3,.cc,.mt3,.ba,.cols3,.pr4{grid-template-columns:1fr}
   .q{display:grid;grid-template-columns:54px 1fr;gap:0 14px;padding:20px 20px}.q .n{font-size:52px;grid-row:span 2}.q h3{margin-top:2px;font-size:19px}.q p{margin-top:4px}
   .rs3>div{display:grid;grid-template-columns:104px 1fr;gap:0 14px;align-items:center;padding:16px 20px}.rs3 b{font-size:36px!important;padding:0!important;grid-row:span 2;white-space:nowrap}.rs3>div:first-child b{font-size:27px!important}.rs3 h3{margin-top:0}
@@ -283,7 +288,8 @@ html.zh .crit>div:first-child{letter-spacing:.04em;font-weight:400}
 <div class="bar on-dk" id="bar"><a class="w" id="backLink" href="https://katherine0292.github.io/portfolio/" aria-label="Back to portfolio">← Katherine Lin</a><span class="sp"></span><div class="lang" role="group" aria-label="Language"><button id="l-zh" aria-pressed="false">中</button><button id="l-en" aria-pressed="true">EN</button></div></div>
 
 <section class="ch hero" id="hero" data-nav="Transfer Coach|Transfer Coach">
-  <div class="wrap">
+  <div class="wrap hgrid">
+    <div class="hl">
     <span class="mono eyebrow" data-t="TripView commission · UX research &amp; interaction design|TripView 委托项目 · UX 研究与交互设计"></span>
     <h1 data-t="Make the <em>transfer.</em>|在换乘中<em>做出决定</em>"></h1>
     <p class="sub" data-t="A decision layer for the minutes between services: how much time you have, where to go next, and what to do when the plan breaks.|为两班车之间的几分钟而设计的决策层：还剩多少时间、下一步去哪、计划被打乱时怎么办。"></p>
@@ -292,7 +298,12 @@ html.zh .crit>div:first-child{letter-spacing:.04em;font-weight:400}
       <div><span class="mono" data-t="Client|委托方"></span><p data-t="TripView, a Sydney public transport journey planner, 2026|TripView（悉尼公共交通行程规划应用），2026 年"></p></div>
       <div><span class="mono" data-t="Focus|关注点"></span><p data-t="Decisions under time pressure, trust in live data, error recovery|时间压力下的决策、实时信息的信任、异常恢复"></p></div>
     </div>
-    <div class="ban rv"><img data-s="media/banner-wide.webp" width="2000" height="667" alt="Transfer Coach: a phone shows a transfer countdown above an orange transit line, a train and a bus."></div>
+    </div>
+    <div class="stage" aria-label="Three screens from the prototype">
+      <figure class="dev p1" data-zoom="demo/screens/02.webp"><img data-s="demo/screens/02.webp" width="400" height="866" alt="Plan screen"></figure>
+      <figure class="dev p2" data-zoom="demo/screens/21.webp"><img data-s="demo/screens/21.webp" width="400" height="866" alt="Transfer at Central screen"></figure>
+      <figure class="dev p3" data-zoom="demo/screens/31.webp"><img data-s="demo/screens/31.webp" width="400" height="866" alt="Delayed bus screen"></figure>
+    </div>
   </div>
 </section>
 
@@ -388,7 +399,7 @@ html.zh .crit>div:first-child{letter-spacing:.04em;font-weight:400}
       <div data-v="4"><b data-t="Final and web demo|最终与网页原型"></b><small data-t="Coherent end to end?|端到端是否连贯？"></small></div>
     </div>
     <div class="sec rv"><span class="k" data-t="User flow as a transit map|用户流程图：主流程与 5 类异常分支"></span>
-      <div class="metro"><div class="metro-d"><svg viewBox="0 0 1120 360" role="img" aria-label="User flow as a transit map"><path class="ln" stroke="#F07F1E" d="M 60 96 L 1040 96"/><path class="br" stroke="#C28A2B" d="M 185 96 C 185 190 195 190 240 190 L 255 190 C 300 190 310 190 310 96"/><path class="br" stroke="#C2453A" d="M 185 96 C 185 250 195 250 240 250 L 255 250 C 300 250 310 250 310 96"/><path class="br" stroke="#C2453A" d="M 185 96 C 185 318 195 318 240 318 L 985 318 C 1030 318 1040 318 1040 96"/><path class="br" stroke="#C28A2B" d="M 740 96 C 740 190 750 190 795 190 L 985 190 C 1030 190 1040 190 1040 96"/><circle class="nd" cx="60" cy="96" r="8" stroke="#F07F1E"/><text class="st" x="60" y="62" text-anchor="middle" data-t="Plan|规划"></text><text class="sc" x="60" y="80" text-anchor="middle">01–07</text><circle class="nd" cx="185" cy="96" r="8" stroke="#F07F1E"/><text class="st" x="185" y="62" text-anchor="middle" data-t="Train leg|列车段"></text><text class="sc" x="185" y="80" text-anchor="middle">08–11</text><circle class="nd" cx="310" cy="96" r="8" stroke="#F07F1E"/><text class="st" x="310" y="62" text-anchor="middle" data-t="Transfer|换乘"></text><text class="sc" x="310" y="80" text-anchor="middle">21–22</text><circle class="nd" cx="435" cy="96" r="8" stroke="#F07F1E"/><text class="st" x="435" y="62" text-anchor="middle" data-t="Guidance|站内引导"></text><text class="sc" x="435" y="80" text-anchor="middle">23–28</text><circle class="nd" cx="560" cy="96" r="8" stroke="#F07F1E"/><text class="st" x="560" y="62" text-anchor="middle" data-t="At Stand C|到达 C 站台"></text><text class="sc" x="560" y="80" text-anchor="middle">29</text><circle class="nd" cx="740" cy="96" r="8" stroke="#F07F1E"/><text class="st" x="740" y="62" text-anchor="middle" data-t="Bus leg|公交段"></text><text class="sc" x="740" y="80" text-anchor="middle">30 · 34</text><circle class="nd" cx="1040" cy="96" r="8" stroke="#F07F1E"/><text class="st" x="1040" y="62" text-anchor="middle" data-t="Arrive|到达"></text><text class="sc" x="1040" y="80" text-anchor="middle">35</text><circle class="nd" cx="248" cy="190" r="8" stroke="#C28A2B"/><text class="bt" x="248" y="216" text-anchor="middle" data-t="Train delayed|列车延误"></text><text class="sc" x="248" y="232" text-anchor="middle">12 → 13</text><circle class="nd" cx="248" cy="250" r="8" stroke="#C2453A"/><text class="bt" x="248" y="276" text-anchor="middle" data-t="Wrong stop|坐过站"></text><text class="sc" x="248" y="292" text-anchor="middle">18–20</text><circle class="nd" cx="360" cy="318" r="8" stroke="#C2453A"/><text class="bt" x="360" y="344" text-anchor="middle" data-t="Missed train|错过列车"></text><text class="sc" x="360" y="360" text-anchor="middle">14 · 15</text><circle class="nd" cx="640" cy="318" r="8" stroke="#C2453A"/><text class="bt" x="640" y="344" text-anchor="middle" data-t="Direct bus|直达公交"></text><text class="sc" x="640" y="360" text-anchor="middle">16 · 17</text><circle class="nd" cx="805" cy="190" r="8" stroke="#C28A2B"/><text class="bt" x="805" y="216" text-anchor="middle" data-t="Bus delayed|公交延误"></text><text class="sc" x="805" y="232" text-anchor="middle">31</text><circle class="nd" cx="895" cy="190" r="8" stroke="#5F86B6"/><text class="bt" x="895" y="234" text-anchor="middle" data-t="Pick next move|选择下一步"></text><text class="sc" x="895" y="250" text-anchor="middle">32 · 33 · 36</text><circle class="nd" cx="985" cy="190" r="8" stroke="#5F86B6"/><text class="bt" x="985" y="216" text-anchor="middle" data-t="Switch to Stand D|换到 D 站台"></text><text class="sc" x="985" y="232" text-anchor="middle">37 · 38</text></svg><div class="mleg"><span><i style="background:#F07F1E"></i><span data-t="Main flow|主流程"></span></span><span><i style="background:#C28A2B"></i><span data-t="Delay|延误"></span></span><span><i style="background:#C2453A"></i><span data-t="Missed or wrong stop|错过与坐过站"></span></span><span><i style="background:#5F86B6"></i><span data-t="Recovery back to the flow|恢复并回到主流程"></span></span></div></div><div class="metro-m"><div class="vm"><div class="s"><b data-t="Plan|规划"></b><small>01–07</small></div><div class="s"><b data-t="Train leg|列车段"></b><small>08–11</small></div><div class="b" style="--c:#C28A2B"><b data-t="Train delayed|列车延误"></b><small>12 → 13</small></div><div class="b" style="--c:#C2453A"><b data-t="Missed train → direct bus|错过列车 → 直达公交"></b><small>14–17</small></div><div class="b" style="--c:#C2453A"><b data-t="Wrong stop|坐过站"></b><small>18–20</small></div><div class="s"><b data-t="Transfer|换乘"></b><small>21–22</small></div><div class="s"><b data-t="Guidance|站内引导"></b><small>23–28</small></div><div class="s"><b data-t="At Stand C|到达 C 站台"></b><small>29</small></div><div class="s"><b data-t="Bus leg|公交段"></b><small>30 · 34</small></div><div class="b" style="--c:#C28A2B"><b data-t="Bus delayed|公交延误"></b><small>31</small></div><div class="b" style="--c:#5F86B6"><b data-t="Pick next move → switch to Stand D|选择下一步 → 换到 D 站台"></b><small>32 · 33 · 36 · 37 · 38</small></div><div class="s"><b data-t="Arrive|到达"></b><small>35</small></div></div></div></div></div>
+      <div class="metro"><div class="metro-d"><svg viewBox="0 0 1120 360" role="img" aria-label="User flow as a transit map"><path class="ln" stroke="#E8793F" d="M 60 96 L 1040 96"/><path class="br" stroke="#C28A2B" d="M 185 96 C 185 190 195 190 240 190 L 255 190 C 300 190 310 190 310 96"/><path class="br" stroke="#C2453A" d="M 185 96 C 185 250 195 250 240 250 L 255 250 C 300 250 310 250 310 96"/><path class="br" stroke="#C2453A" d="M 185 96 C 185 318 195 318 240 318 L 985 318 C 1030 318 1040 318 1040 96"/><path class="br" stroke="#C28A2B" d="M 740 96 C 740 190 750 190 795 190 L 985 190 C 1030 190 1040 190 1040 96"/><circle class="nd" cx="60" cy="96" r="8" stroke="#E8793F"/><text class="st" x="60" y="62" text-anchor="middle" data-t="Plan|规划"></text><text class="sc" x="60" y="80" text-anchor="middle">01–07</text><circle class="nd" cx="185" cy="96" r="8" stroke="#E8793F"/><text class="st" x="185" y="62" text-anchor="middle" data-t="Train leg|列车段"></text><text class="sc" x="185" y="80" text-anchor="middle">08–11</text><circle class="nd" cx="310" cy="96" r="8" stroke="#E8793F"/><text class="st" x="310" y="62" text-anchor="middle" data-t="Transfer|换乘"></text><text class="sc" x="310" y="80" text-anchor="middle">21–22</text><circle class="nd" cx="435" cy="96" r="8" stroke="#E8793F"/><text class="st" x="435" y="62" text-anchor="middle" data-t="Guidance|站内引导"></text><text class="sc" x="435" y="80" text-anchor="middle">23–28</text><circle class="nd" cx="560" cy="96" r="8" stroke="#E8793F"/><text class="st" x="560" y="62" text-anchor="middle" data-t="At Stand C|到达 C 站台"></text><text class="sc" x="560" y="80" text-anchor="middle">29</text><circle class="nd" cx="740" cy="96" r="8" stroke="#E8793F"/><text class="st" x="740" y="62" text-anchor="middle" data-t="Bus leg|公交段"></text><text class="sc" x="740" y="80" text-anchor="middle">30 · 34</text><circle class="nd" cx="1040" cy="96" r="8" stroke="#E8793F"/><text class="st" x="1040" y="62" text-anchor="middle" data-t="Arrive|到达"></text><text class="sc" x="1040" y="80" text-anchor="middle">35</text><circle class="nd" cx="248" cy="190" r="8" stroke="#C28A2B"/><text class="bt" x="248" y="216" text-anchor="middle" data-t="Train delayed|列车延误"></text><text class="sc" x="248" y="232" text-anchor="middle">12 → 13</text><circle class="nd" cx="248" cy="250" r="8" stroke="#C2453A"/><text class="bt" x="248" y="276" text-anchor="middle" data-t="Wrong stop|坐过站"></text><text class="sc" x="248" y="292" text-anchor="middle">18–20</text><circle class="nd" cx="360" cy="318" r="8" stroke="#C2453A"/><text class="bt" x="360" y="344" text-anchor="middle" data-t="Missed train|错过列车"></text><text class="sc" x="360" y="360" text-anchor="middle">14 · 15</text><circle class="nd" cx="640" cy="318" r="8" stroke="#C2453A"/><text class="bt" x="640" y="344" text-anchor="middle" data-t="Direct bus|直达公交"></text><text class="sc" x="640" y="360" text-anchor="middle">16 · 17</text><circle class="nd" cx="805" cy="190" r="8" stroke="#C28A2B"/><text class="bt" x="805" y="216" text-anchor="middle" data-t="Bus delayed|公交延误"></text><text class="sc" x="805" y="232" text-anchor="middle">31</text><circle class="nd" cx="895" cy="190" r="8" stroke="#5F86B6"/><text class="bt" x="895" y="234" text-anchor="middle" data-t="Pick next move|选择下一步"></text><text class="sc" x="895" y="250" text-anchor="middle">32 · 33 · 36</text><circle class="nd" cx="985" cy="190" r="8" stroke="#5F86B6"/><text class="bt" x="985" y="216" text-anchor="middle" data-t="Switch to Stand D|换到 D 站台"></text><text class="sc" x="985" y="232" text-anchor="middle">37 · 38</text></svg><div class="mleg"><span><i style="background:#E8793F"></i><span data-t="Main flow|主流程"></span></span><span><i style="background:#C28A2B"></i><span data-t="Delay|延误"></span></span><span><i style="background:#C2453A"></i><span data-t="Missed or wrong stop|错过与坐过站"></span></span><span><i style="background:#5F86B6"></i><span data-t="Recovery back to the flow|恢复并回到主流程"></span></span></div></div><div class="metro-m"><div class="vm"><div class="s"><b data-t="Plan|规划"></b><small>01–07</small></div><div class="s"><b data-t="Train leg|列车段"></b><small>08–11</small></div><div class="b" style="--c:#C28A2B"><b data-t="Train delayed|列车延误"></b><small>12 → 13</small></div><div class="b" style="--c:#C2453A"><b data-t="Missed train → direct bus|错过列车 → 直达公交"></b><small>14–17</small></div><div class="b" style="--c:#C2453A"><b data-t="Wrong stop|坐过站"></b><small>18–20</small></div><div class="s"><b data-t="Transfer|换乘"></b><small>21–22</small></div><div class="s"><b data-t="Guidance|站内引导"></b><small>23–28</small></div><div class="s"><b data-t="At Stand C|到达 C 站台"></b><small>29</small></div><div class="s"><b data-t="Bus leg|公交段"></b><small>30 · 34</small></div><div class="b" style="--c:#C28A2B"><b data-t="Bus delayed|公交延误"></b><small>31</small></div><div class="b" style="--c:#5F86B6"><b data-t="Pick next move → switch to Stand D|选择下一步 → 换到 D 站台"></b><small>32 · 33 · 36 · 37 · 38</small></div><div class="s"><b data-t="Arrive|到达"></b><small>35</small></div></div></div></div></div>
     <div class="tabs" id="jt" role="tablist"></div>
   </div>
   <div class="strip" id="strip" tabindex="0" aria-label="38 screens"></div>
@@ -424,7 +435,7 @@ html.zh .crit>div:first-child{letter-spacing:.04em;font-weight:400}
         <div class="rv" style="--d:.2s"><div class="pair"><div class="ph" data-zoom="media/mf-12.webp"><small>v2</small><img data-s="media/mf-12.webp" alt="v2 before" loading="lazy"></div><i>→</i><div class="ph after" data-zoom="demo/screens/31.webp"><small>v3</small><img data-s="demo/screens/31.webp" alt="v3 after" loading="lazy"></div></div><h4 data-t="“2 min” → a delayed state|“2 min” → 延误状态"></h4><p data-t="Old time struck through, new time, +8 min, delay included, update time.|旧时间划线、新时间、+8 min、延误已计入、更新时间。"></p></div>
       </div></div>
     <div class="rec rv">
-      <div class="ring" style="--l:0"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" stroke="rgba(246,239,232,.14)"/><circle class="a" id="r1" cx="50" cy="50" r="40" stroke="#F07F1E" pathLength="100" style="--l:0"/><circle class="a" id="r2" cx="50" cy="50" r="40" stroke="#5F86B6" pathLength="100" style="--l:0" transform="rotate(0)"/></svg><div class="tx"><b>13</b><small data-t="recommendations|条建议"></small></div></div>
+      <div class="ring" style="--l:0"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" stroke="rgba(246,239,232,.14)"/><circle class="a" id="r1" cx="50" cy="50" r="40" stroke="#E8793F" pathLength="100" style="--l:0"/><circle class="a" id="r2" cx="50" cy="50" r="40" stroke="#5F86B6" pathLength="100" style="--l:0" transform="rotate(0)"/></svg><div class="tx"><b>13</b><small data-t="recommendations|条建议"></small></div></div>
       <div><span class="k" style="color:#948578" data-t="Implementation status, not a success rate|落实状态，不是成功率"></span><ul><li><b>8</b><span data-t="Fully built|完整落实"></span></li><li><b>4</b><span data-t="Partly built|部分落实"></span></li><li><b>1</b><span data-t="Still open: editable arrive-by|未完成：可编辑的到达时间"></span></li></ul></div>
     </div>
     <div class="lim rv"><b data-t="Limits:|局限："></b> <span data-t="tested at venues, not stations; 7 testers and 2 journals, so findings are qualitative; demo data; the final prototype has not been retested.|非车站实地测试；7 位测试者与 2 份日志，结论为定性；使用演示数据；最终原型未复测。"></span></div>
@@ -447,7 +458,7 @@ html.zh .crit>div:first-child{letter-spacing:.04em;font-weight:400}
 </section>
 <footer class="foot"><div class="wrap"><span data-t="Katherine Lin · Commissioned project, UX research and interaction design|Katherine Lin · 委托项目 · UX 研究与交互设计"></span><span class="m"><span id="mail">katherinelin0292@gmail.com</span><button id="copy" data-t="Copy|复制"></button></span></div></footer>
 
-<div class="rb" id="rb"><div class="rb-t"><small id="rbNo"></small><b id="rbTitle"></b></div><div class="rb-line" id="rbLine"><i class="rb-fill" id="rbFill"></i><svg class="rb-train" id="rbTrain" viewBox="0 0 22 14"><rect x="1" y="2" width="20" height="9" rx="3" fill="#F07F1E"/><rect x="4" y="4" width="4" height="3" rx="1" fill="#211A16"/><rect x="10" y="4" width="4" height="3" rx="1" fill="#211A16"/><rect x="16" y="4" width="3" height="3" rx="1" fill="#211A16"/><circle cx="6" cy="12" r="1.6" fill="#F6EFE8"/><circle cx="16" cy="12" r="1.6" fill="#F6EFE8"/></svg></div></div>
+<div class="rb" id="rb"><div class="rb-t"><small id="rbNo"></small><b id="rbTitle"></b></div><div class="rb-line" id="rbLine"><i class="rb-fill" id="rbFill"></i><svg class="rb-train" id="rbTrain" viewBox="0 0 22 14"><rect x="1" y="2" width="20" height="9" rx="3" fill="#E8793F"/><rect x="4" y="4" width="4" height="3" rx="1" fill="#211A16"/><rect x="10" y="4" width="4" height="3" rx="1" fill="#211A16"/><rect x="16" y="4" width="3" height="3" rx="1" fill="#211A16"/><circle cx="6" cy="12" r="1.6" fill="#F6EFE8"/><circle cx="16" cy="12" r="1.6" fill="#F6EFE8"/></svg></div></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true"><img alt=""></div>
 
 <script>
