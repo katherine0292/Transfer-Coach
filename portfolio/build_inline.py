@@ -7,7 +7,9 @@ poor connection.
 
 Usage (from portfolio/):  python3 build_inline.py
 """
-import base64, io, json, re
+import base64, io, json, re, sys
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
+import scale_css
 from pathlib import Path
 from PIL import Image
 
@@ -60,6 +62,7 @@ def main():
         "document.addEventListener('DOMContentLoaded',function(){fix(document.body)})})();</script>\n"
     )
     html = html.replace("<body>", "<body>\n" + resolver, 1)
+    html = scale_css.apply(html)
     OUT.write_text(html, encoding="utf-8")
     print(f"{len(img_map)} images, {total/1024:.0f} KB compressed, index.html {OUT.stat().st_size/1024:.0f} KB")
 
