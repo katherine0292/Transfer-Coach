@@ -4,12 +4,12 @@
 <meta name="description" content="Transfer Coach: a decision layer for the minutes between services. Research, concept selection, a 38-screen high-fidelity design, evaluation and next steps.">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=JetBrains+Mono:wght@500;700&family=Inter+Tight:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>:root{--paper:#F3ECE2;--paper2:#EBE2D5;--card:#FBF7F1;--ink:#211A16;--ink2:#5E5249;--ink3:#8C7F74;--line:rgba(33,26,22,.14);--deep:#211A16;--deep2:#2E241E;--acc:#F07F1E;--acc2:#FFB066;--blue:#5F86B6;--amber:#C28A2B;--rose:#C2453A;--leaf:#3D8B5C;
---f:"Inter Tight","Noto Sans SC","PingFang SC","Microsoft YaHei",-apple-system,"Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.22,.8,.2,1);--px:48px;--w:1180px}
+--fd:"Big Shoulders Display","Noto Sans SC","PingFang SC",Impact,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--bg:var(--paper);--f:"Inter Tight","Noto Sans SC","PingFang SC","Microsoft YaHei",-apple-system,"Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.22,.8,.2,1);--px:48px;--w:1180px}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:96px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:0}
 img,svg{max-width:100%}img{display:block}
 h1,h2,h3,h4,p,figure,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -244,6 +244,102 @@ html.zh .crit>div:first-child{letter-spacing:.04em;font-weight:400}
 .foot button{padding:6px 14px;border:1px solid rgba(246,239,232,.25);border-radius:99px;font-size:13px}.foot .m{display:flex;gap:10px;align-items:center}
 .lb{position:fixed;inset:0;z-index:100;background:rgba(20,14,10,.93);display:none;place-items:center;padding:24px;cursor:zoom-out;overflow:auto}.lb.on{display:grid}.lb img{max-height:92vh;max-width:94vw;border-radius:14px}
 
+
+/* ============ ART DIRECTION: departure board x signage ============ */
+.ch{--bg:var(--paper)}.ch.alt{--bg:var(--paper2)}
+.ch.night{--paper:#0F0C0A;--paper2:#16120F;--card:#1D1814;--deep:#2C231D;--ink:#F6EFE8;--ink2:#C9BBAE;--ink3:#948578;--line:rgba(246,239,232,.15);--bg:#0F0C0A;background:#0F0C0A;color:var(--ink)}
+.ch.dark{background:var(--acc);--bg:var(--acc);--deep:#1A120C;--ink:#1A120C;--ink2:rgba(26,18,12,.78);--ink3:rgba(26,18,12,.62);--line:rgba(26,18,12,.28);color:#1A120C}
+/* top: pills + departure-board ticker */
+.bar{height:auto;padding:14px max(var(--px),calc((100% - var(--w)) / 2 + var(--px)));pointer-events:none;background:none!important;border:0!important;z-index:70}
+.bar>*{pointer-events:auto}
+.bar .w,.bar.on-dk:not(.sc) .w{color:#211A16;font-size:14px;font-weight:600;padding:7px 15px;border-radius:99px;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);box-shadow:0 6px 18px -8px rgba(0,0,0,.5)}
+.bar .lang,.bar.on-dk:not(.sc) .lang{padding:3px;background:rgba(255,255,255,.9);border:0;box-shadow:0 6px 18px -8px rgba(0,0,0,.5);color:#211A16}
+.bar .lang button[aria-pressed=true],.bar.on-dk:not(.sc) .lang button[aria-pressed=true]{background:#211A16;color:#fff}
+.rb{position:fixed;left:0;right:0;top:0;bottom:auto;transform:none;width:auto;max-width:none;padding:0;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;z-index:65;pointer-events:none}
+.rb-t{position:absolute;left:50%;top:12px;transform:translateX(-50%);margin:0;display:flex;align-items:center;gap:14px;padding:8px 18px;border-radius:10px;background:#0B0907;border:1px solid rgba(255,255,255,.14);box-shadow:0 12px 30px -12px rgba(0,0,0,.6);font-family:var(--mono);max-width:46vw}
+.rb-t small{font:700 11.5px/1 var(--mono);color:var(--acc);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.rb-t b{font:500 13px/1 var(--mono);color:#FFD9A8;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
+html.zh .rb-t b{font-family:var(--f)}html.zh .rb-t small{font-family:var(--f);letter-spacing:.04em}
+.rb-line{position:absolute;left:0;right:0;top:0;height:8px;margin:0;pointer-events:auto}
+.rb-line::before{top:0;height:4px;border-radius:0;background:rgba(240,127,30,.18)}
+.rb-fill{top:0;height:4px;border-radius:0}
+.rb-line button{top:-3px;width:10px;height:10px;margin-left:-5px;border-width:2px;background:#0B0907}
+.rb-line button.now{transform:scale(1.5)}
+.rb-train{top:-1px}
+/* chapter signs */
+.stn{gap:16px;margin-bottom:34px;color:var(--ink)}
+.stn .mono{font:600 13px/1 var(--mono);letter-spacing:.1em;white-space:nowrap}html.zh .stn .mono{font-family:var(--f);font-weight:500;letter-spacing:.06em}
+.stn .dot{width:58px;height:58px;font:900 34px/1 var(--fd);letter-spacing:0;background:var(--acc);color:#1A120C;box-shadow:0 0 0 5px var(--bg),0 0 0 8px var(--acc)}
+.stn i{height:0;border-top:3px dotted var(--ink3);background:none;opacity:.6}
+h2.h{font-family:var(--fd);font-weight:800;font-size:60px;line-height:1;letter-spacing:.005em;text-transform:uppercase;max-width:16em}
+html.zh h2.h{font-weight:700;font-size:42px;line-height:1.22;text-transform:none;letter-spacing:0}
+/* hero */
+.hero{min-height:0;padding:104px 0 64px;background:#0B0907;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);pointer-events:none}
+.hero::after{content:"";position:absolute;left:-10%;top:-30%;width:70%;height:90%;background:radial-gradient(closest-side,rgba(240,127,30,.28),transparent);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:56px;align-items:center}
+.hero h1{font-family:var(--fd);font-weight:900;font-size:156px;line-height:.88;letter-spacing:0;text-transform:uppercase;max-width:5.4em;margin-top:22px}
+html.zh .hero h1{font-weight:900;font-size:96px;line-height:1.08;letter-spacing:0;text-transform:none;max-width:none}
+.hero .sub{font-size:20px;max-width:27em}
+.clock{padding:22px 24px 20px;border-radius:22px;background:linear-gradient(160deg,#1C1713,#100C0A);border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 80px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.08);transform-style:preserve-3d}
+.ck-h{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--ink3)}
+.ck-st{padding:4px 12px;border-radius:99px;font:700 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:#2C6E45;color:#C9F5D8;transition:background .4s,color .4s}
+html.zh .ck-st{font-family:var(--f);letter-spacing:.02em}
+.ck-st.t{background:#7A5A17;color:#FFE3A3}.ck-st.m{background:#8E2F27;color:#FFD3CE}
+.ck-d{display:flex;justify-content:center;align-items:center;gap:8px;margin:22px 0 18px}
+.dg{display:grid;place-items:center;width:84px;height:118px;border-radius:12px;background:linear-gradient(180deg,#26201B 0 49%,#0C0A08 50% 100%);font:700 96px/1 var(--mono);color:#FFE1B8;position:relative;box-shadow:0 10px 20px -8px rgba(0,0,0,.8)}
+.dg::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1px;background:#050403}
+.dg.fp{animation:fp .28s var(--ease)}
+@keyframes fp{0%{transform:rotateX(-70deg);opacity:.2}100%{transform:none;opacity:1}}
+.co{font:700 64px/1 var(--mono);color:var(--acc);margin-top:-8px}
+.ck-bar{height:6px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}
+.ck-bar i{display:block;height:100%;width:100%;background:var(--acc);border-radius:6px;transform-origin:0 50%}
+.ck-f{display:flex;justify-content:space-between;margin-top:12px;font:500 13px/1.4 var(--mono);color:var(--ink2)}
+html.zh .ck-f{font-family:var(--f)}.ck-f b{color:#FFE1B8;font-weight:700}
+.hmeta{max-width:none;margin-top:52px;padding-top:26px;border-top:1px dashed rgba(255,255,255,.22)}
+.ban{border-radius:18px;margin-top:40px;border:1px solid rgba(255,255,255,.12)}
+/* marquee dividers */
+.mq{overflow:hidden;background:var(--acc);color:#1A120C;border-block:3px solid #0B0907;padding:10px 0}
+.mq-t{display:flex;width:max-content;gap:26px;white-space:nowrap;font:900 34px/1 var(--fd);text-transform:uppercase;letter-spacing:.02em;animation:mq 38s linear infinite;align-items:center}
+.mq.rev{background:#0B0907;color:var(--acc);border-color:var(--acc)}.mq.rev .mq-t{animation-direction:reverse}
+.mq-t i{font-style:normal;font-size:16px;opacity:.7}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.mq-t{animation:none}.dg.fp{animation:none}}
+/* ticket cards */
+.q{border-radius:20px;padding:26px 28px 24px;background:var(--card);border:1px solid var(--line);overflow:visible}
+.q::before,.q::after{content:"";position:absolute;top:118px;width:26px;height:26px;border-radius:50%;background:var(--bg);border:1px solid var(--line);right:auto;background-clip:padding-box;opacity:1}
+.q::before{left:-14px;clip-path:inset(0 0 0 13px)}.q::after{left:auto;right:-14px;clip-path:inset(0 13px 0 0)}
+.q:nth-child(2)::after{background:var(--bg)}.q:nth-child(3)::after{background:var(--bg)}
+.q .n{font:900 96px/.85 var(--fd);color:var(--acc);letter-spacing:0}
+.q h3{margin-top:30px;padding-top:24px;border-top:2px dashed var(--line);font-size:23px}
+/* boarding passes */
+.cd{border-radius:20px;overflow:visible;padding:30px 30px 28px}
+.cd::before,.cd::after{content:"";position:absolute;top:96px;width:26px;height:26px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.cd::before{left:-14px;clip-path:inset(0 0 0 13px)}.cd::after{right:-14px;clip-path:inset(0 13px 0 0)}
+.cd.win::before,.cd.win::after{border-color:transparent}
+.cd .no{display:block;padding-bottom:36px;border-bottom:2px dashed var(--line);font-family:var(--mono);margin-bottom:0}html.zh .cd .no{font-family:var(--f)}
+.cd h3{margin-top:22px;font-family:var(--fd);font-size:44px;font-weight:800;text-transform:uppercase;line-height:1}
+.cd .tag{right:26px;top:22px;transform:rotate(-9deg);padding:7px 16px;border-radius:6px;background:none;border:3px solid var(--acc);color:var(--acc);font:900 18px/1 var(--fd);letter-spacing:.08em;text-transform:uppercase}
+/* persona travel pass */
+.persona{border-radius:20px;padding:30px 30px 74px;background:var(--deep)}
+.persona::after{inset:auto 30px 26px 30px;right:30px;bottom:26px;left:30px;width:auto;height:30px;border-radius:0;background:repeating-linear-gradient(90deg,#F6EFE8 0 2px,transparent 2px 5px,#F6EFE8 5px 6px,transparent 6px 11px,#F6EFE8 11px 14px,transparent 14px 16px);opacity:.5}
+.persona .av{border-radius:12px;font-family:var(--fd);font-size:34px;font-weight:900;color:#1A120C}
+/* big type accents */
+.rs3 b,.mt3 .big,.rec .ring .tx b,.rec li b,.rs3 h3+p{font-family:var(--fd)}
+.rs3 b,.mt3 .big{font-weight:900;font-size:84px;letter-spacing:0}
+.mt3 .big{font-size:96px}
+.six::before,.vers::before{height:4px}
+.dec{border-radius:12px;border-width:3px}
+.pr4>div{border-radius:16px;border-top:4px solid var(--acc)}
+.next{border-radius:20px;background:#1A120C;color:#F6EFE8}.next .mono{color:var(--acc2)}
+.col{background:rgba(26,18,12,.07);border:1px solid var(--line);border-top:5px solid #1A120C;border-radius:16px}
+.ch.dark h2.h{color:#1A120C}
+.ch.dark .stn .dot{background:#1A120C;color:var(--acc);box-shadow:0 0 0 5px var(--acc),0 0 0 8px #1A120C}
+.big{font-family:var(--fd);font-weight:900;font-size:300px;line-height:.8;letter-spacing:0;color:rgba(26,18,12,.16);text-transform:uppercase;margin-top:40px}
+.foot{background:#0B0907}
+.curve,.metro,.map,.crit,.q,.rs3>div,.mt3>div,.ba>div{border-radius:20px}
+
 @media(max-width:820px){
   :root{--px:20px}
   body{padding-bottom:92px}
@@ -278,15 +374,45 @@ html.zh .crit>div:first-child{letter-spacing:.04em;font-weight:400}
   .thumbs button{height:96px}
   .quote{font-size:19px}
 }
+
+@media(max-width:820px){
+  .ch.night{background:#0F0C0A}
+  .bar{padding:12px var(--px)}.bar .w{font-size:13px;padding:6px 12px}
+  .rb-t{display:none}.rb-line::before,.rb-fill{height:3px}
+  .hero{padding:80px 0 40px}.hgrid{grid-template-columns:1fr;gap:30px}
+  .hero h1{font-size:104px}html.zh .hero h1{font-size:56px}.hero .sub{font-size:17px}
+  .clock{padding:18px 16px 16px;border-radius:18px}.dg{width:66px;height:94px;font-size:76px;border-radius:10px}.co{font-size:52px}
+  .ck-d{gap:6px;margin:16px 0 14px}
+  .hmeta{margin-top:30px;padding-top:20px}
+  .mq{padding:8px 0}.mq-t{font-size:26px;gap:18px}
+  h2.h{font-size:40px}html.zh h2.h{font-size:28px}
+  .stn .dot{width:48px;height:48px;font-size:28px}.stn .mono{font-size:12px}
+  .q::before,.q::after{top:96px}.q .n{font-size:64px}.q h3{margin-top:22px;padding-top:18px}
+  .q{display:block;padding:22px 22px 20px}
+  .cd::before,.cd::after{top:80px}.cd h3{font-size:36px}.cd .tag{position:absolute;right:18px;top:18px;margin:0}
+  .persona{padding:24px 22px 68px}
+  .rs3 b,.mt3 .big{font-size:48px!important}.rs3>div:first-child b{font-size:34px!important}
+  .big{font-size:110px;margin-top:30px}
+}
 </style>
 </head><body>
 <div class="bar on-dk" id="bar"><a class="w" id="backLink" href="https://katherine0292.github.io/portfolio/" aria-label="Back to portfolio">← Katherine Lin</a><span class="sp"></span><div class="lang" role="group" aria-label="Language"><button id="l-zh" aria-pressed="false">中</button><button id="l-en" aria-pressed="true">EN</button></div></div>
 
 <section class="ch hero" id="hero" data-nav="Transfer Coach|Transfer Coach">
   <div class="wrap">
-    <span class="mono eyebrow" data-t="TripView commission · UX research &amp; interaction design|TripView 委托项目 · UX 研究与交互设计"></span>
-    <h1 data-t="Make the <em>transfer.</em>|在换乘中<em>做出决定</em>"></h1>
-    <p class="sub" data-t="A decision layer for the minutes between services: how much time you have, where to go next, and what to do when the plan breaks.|为两班车之间的几分钟而设计的决策层：还剩多少时间、下一步去哪、计划被打乱时怎么办。"></p>
+    <div class="hgrid">
+      <div class="hl">
+        <span class="mono eyebrow" data-t="TripView commission · UX research &amp; interaction design|TripView 委托项目 · UX 研究与交互设计"></span>
+        <h1 data-t="Make the <em>transfer.</em>|在换乘中<em>做出决定</em>"></h1>
+        <p class="sub" data-t="A decision layer for the minutes between services: how much time you have, where to go next, and what to do when the plan breaks.|为两班车之间的几分钟而设计的决策层：还剩多少时间、下一步去哪、计划被打乱时怎么办。"></p>
+      </div>
+      <div class="clock rv" id="clock" aria-hidden="true">
+        <div class="ck-h"><span class="mono" data-t="Next service in|下一班还有"></span><span class="ck-st" id="ckSt"></span></div>
+        <div class="ck-d"><b class="dg" id="d0">0</b><span class="co">:</span><b class="dg" id="d1">0</b><b class="dg" id="d2">0</b></div>
+        <div class="ck-bar"><i id="ckBar"></i></div>
+        <div class="ck-f"><span><span data-t="Walk|步行"></span> 4:00</span><span><span data-t="Spare|剩余"></span> <b id="ckSp">0:00</b></span></div>
+      </div>
+    </div>
     <div class="hmeta">
       <div><span class="mono" data-t="Role|角色"></span><p data-t="Solo UX researcher and interaction designer, from research to evaluation|独立完成 UX 研究与交互设计，从研究到评估"></p></div>
       <div><span class="mono" data-t="Client|委托方"></span><p data-t="TripView, a Sydney public transport journey planner, 2026|TripView（悉尼公共交通行程规划应用），2026 年"></p></div>
@@ -296,6 +422,7 @@ html.zh .crit>div:first-child{letter-spacing:.04em;font-weight:400}
   </div>
 </section>
 
+<div class="mq" aria-hidden="true"><div class="mq-t"><span>Green Square</span><i>◆</i><span>T2</span><i>◆</i><span>Central</span><i>◆</i><span>Stand C</span><i>◆</i><span>Bus 343</span><i>◆</i><span>Lakeside Hall</span><i>◆</i><span>Green Square</span><i>◆</i><span>T2</span><i>◆</i><span>Central</span><i>◆</i><span>Stand C</span><i>◆</i><span>Bus 343</span><i>◆</i><span>Lakeside Hall</span><i>◆</i><span>Green Square</span><i>◆</i><span>T2</span><i>◆</i><span>Central</span><i>◆</i><span>Stand C</span><i>◆</i><span>Bus 343</span><i>◆</i><span>Lakeside Hall</span><i>◆</i><span>Green Square</span><i>◆</i><span>T2</span><i>◆</i><span>Central</span><i>◆</i><span>Stand C</span><i>◆</i><span>Bus 343</span><i>◆</i><span>Lakeside Hall</span><i>◆</i></div></div>
 <!-- 01 BRIEF -->
 <section class="ch" id="c1" data-nav="Brief|背景与目标">
   <div class="wrap">
@@ -336,7 +463,7 @@ html.zh .crit>div:first-child{letter-spacing:.04em;font-weight:400}
 </section>
 
 <!-- 03 PERSONA + JOURNEY -->
-<section class="ch" id="c3" data-nav="Persona and journey|用户画像与旅程">
+<section class="ch night" id="c3" data-nav="Persona and journey|用户画像与旅程">
   <div class="wrap">
     <div class="stn"><span class="dot">3</span><span class="mono" data-t="Persona and journey|用户画像与旅程"></span><i></i></div>
     <h2 class="h rv" data-t="The journey bottoms out at the transfer, so the design focuses on phase 3|旅程的低谷在换乘，设计因此聚焦第 3 阶段"></h2>
@@ -376,8 +503,9 @@ html.zh .crit>div:first-child{letter-spacing:.04em;font-weight:400}
   </div>
 </section>
 
+<div class="mq rev" aria-hidden="true"><div class="mq-t"><span>Green Square</span><i>◆</i><span>T2</span><i>◆</i><span>Central</span><i>◆</i><span>Stand C</span><i>◆</i><span>Bus 343</span><i>◆</i><span>Lakeside Hall</span><i>◆</i><span>Green Square</span><i>◆</i><span>T2</span><i>◆</i><span>Central</span><i>◆</i><span>Stand C</span><i>◆</i><span>Bus 343</span><i>◆</i><span>Lakeside Hall</span><i>◆</i><span>Green Square</span><i>◆</i><span>T2</span><i>◆</i><span>Central</span><i>◆</i><span>Stand C</span><i>◆</i><span>Bus 343</span><i>◆</i><span>Lakeside Hall</span><i>◆</i><span>Green Square</span><i>◆</i><span>T2</span><i>◆</i><span>Central</span><i>◆</i><span>Stand C</span><i>◆</i><span>Bus 343</span><i>◆</i><span>Lakeside Hall</span><i>◆</i></div></div>
 <!-- 05 SOLUTION -->
-<section class="ch" id="c5" data-nav="Solution|方案与原型">
+<section class="ch night" id="c5" data-nav="Solution|方案与原型">
   <div class="wrap">
     <div class="stn"><span class="dot">5</span><span class="mono" data-t="Solution and prototype|方案与原型"></span><i></i></div>
     <h2 class="h rv" data-t="A decision layer on live data: 38 screens for the whole trip and every disruption|在实时数据之上加决策层，38 屏覆盖全程与每种异常"></h2>
@@ -431,6 +559,7 @@ html.zh .crit>div:first-child{letter-spacing:.04em;font-weight:400}
   </div>
 </section>
 
+<div class="mq" aria-hidden="true"><div class="mq-t"><span>Green Square</span><i>◆</i><span>T2</span><i>◆</i><span>Central</span><i>◆</i><span>Stand C</span><i>◆</i><span>Bus 343</span><i>◆</i><span>Lakeside Hall</span><i>◆</i><span>Green Square</span><i>◆</i><span>T2</span><i>◆</i><span>Central</span><i>◆</i><span>Stand C</span><i>◆</i><span>Bus 343</span><i>◆</i><span>Lakeside Hall</span><i>◆</i><span>Green Square</span><i>◆</i><span>T2</span><i>◆</i><span>Central</span><i>◆</i><span>Stand C</span><i>◆</i><span>Bus 343</span><i>◆</i><span>Lakeside Hall</span><i>◆</i><span>Green Square</span><i>◆</i><span>T2</span><i>◆</i><span>Central</span><i>◆</i><span>Stand C</span><i>◆</i><span>Bus 343</span><i>◆</i><span>Lakeside Hall</span><i>◆</i></div></div>
 <!-- 07 OUTCOMES -->
 <section class="ch dark" id="c7" data-nav="Outcomes|成果与下一步" style="padding-bottom:20px">
   <div class="wrap">
@@ -466,7 +595,7 @@ function pieces(text){const out=[];text.split('¦').forEach(seg=>{let ps=seg.spl
 function phrase(){$$(PHR).forEach(el=>{if(el.dataset.ph)return;el.dataset.ph=1;const nodes=[...el.childNodes];el.textContent='';nodes.forEach(n=>{if(n.nodeType===3){const ps=pieces(n.textContent);ps.forEach((p,i)=>{const sp=document.createElement('span');const short=isCJK(p)?p.replace(/[^　-鿿]/g,'').length<=10:p.length<=22;sp.className='u'+(short?' nb':'');sp.textContent=p;el.appendChild(sp);if(i<ps.length-1&&!isCJK(p.slice(-1)))el.appendChild(document.createTextNode(' '))})}else if(n.nodeType===1&&n.tagName!=='BR'){const sp=document.createElement('span');sp.className='u';sp.appendChild(n);el.appendChild(sp)}else el.appendChild(n)})})}
 const LATIN=/[A-Za-z0-9]+(?:[ .,'’&/+\-–·%:#()×≠→]+[A-Za-z0-9]+)*/g;let latinBusy=false;
 function latin(root=document.body){if(L==='en'||latinBusy)return;latinBusy=true;
-  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|SELECT|OPTION|OUTPUT)$/i.test(p.nodeName)||(p.closest&&p.closest('lat,svg'))||p.id==='mail')return NodeFilter.FILTER_REJECT;return /[A-Za-z0-9]/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|SELECT|OPTION|OUTPUT)$/i.test(p.nodeName)||(p.closest&&p.closest('lat,svg,.clock'))||p.id==='mail')return NodeFilter.FILTER_REJECT;return /[A-Za-z0-9]/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
   const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
   nodes.forEach(n=>{const s=n.nodeValue,f=document.createDocumentFragment();let last=0;s.replace(LATIN,(m,off)=>{if(off>last)f.append(s.slice(last,off));const sp=document.createElement('lat');sp.textContent=m;f.append(sp);last=off+m.length;return m});if(last<s.length)f.append(s.slice(last));if(/flex|grid/.test(getComputedStyle(n.parentNode).display)){const wr=document.createElement('lat');wr.append(...f.childNodes);n.replaceWith(wr)}else n.replaceWith(f)});
   latinBusy=false}
@@ -518,6 +647,20 @@ $('#sprev').onclick=()=>strip.scrollBy({left:-sstep(),behavior:RM?'auto':'smooth
 const lb=$('#lb');document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(z){lb.querySelector('img').src=U(z.dataset.zoom);lb.classList.add('on')}else if(lb.classList.contains('on'))lb.classList.remove('on')});
 addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 $('#copy').onclick=()=>{const m=$('#mail').textContent;(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).catch(()=>{}).finally(()=>{const b=$('#copy');b.textContent=L==='en'?'Copied':'已复制';setTimeout(()=>b.textContent=L==='en'?'Copy':'复制',1500)})};
+
+/* hero clock: a live transfer, tick by tick */
+(function(){const cl=$('#clock');if(!cl)return;const d=[$('#d0'),$('#d1'),$('#d2')],st=$('#ckSt'),bar=$('#ckBar'),sp=$('#ckSp');
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+let t=300,hold=0,last=['','',''];
+function draw(){const m=Math.floor(t/60),ss=t%60,v=[String(m),String(Math.floor(ss/10)),String(ss%10)];v.forEach((x,i)=>{if(last[i]!==x){d[i].textContent=x;last[i]=x;if(!RM){d[i].classList.remove('fp');void d[i].offsetWidth;d[i].classList.add('fp')}}});
+  const spare=t-240;sp.textContent=spare>0?'+'+fmt(spare):'0:00';
+  st.className='ck-st'+(spare>60?'':spare>0?' t':' m');
+  st.textContent=spare>60?T('On time|准点'):spare>0?T('Tight|时间紧张'):T('Missed · next move ready|已错过 · 备选已就绪');
+  bar.style.transform='scaleX('+(t/300)+')'}
+document.addEventListener('portfolio:language',()=>{last=['','',''];draw()});
+if(RM){draw();return}
+setInterval(()=>{if(hold>0){hold--;if(hold===0){t=300}draw();return}t-=3;if(t<=0){t=0;hold=14}draw()},150);draw()})();
+
 setLang(gs('tc-lang')==='zh'?'zh':'en');onScroll();syncStrip();
 })();
 </script>
